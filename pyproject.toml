@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "json-flatten"
+version = "0.1.0"
+description = "Flatten nested JSON to CSV. Each leaf value becomes a row."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Christophe B.", email = "christophe@stayintheloop.dev" },
+]
+keywords = ["json", "csv", "flatten", "cli", "data"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Utilities",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "typer>=0.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+json-flatten = "json_flatten.cli:app"
+
+[project.urls]
+Repository = "https://github.com/christophebnx/json-flatten"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/json_flatten"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
