@@ -9,7 +9,7 @@ description = "Flatten nested JSON to CSV. Each leaf value becomes a row."
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [
-    { name = "Christophe B.", email = "christophe@stayintheloop.dev" },
+    { name = "Christophe", email = "christophe@stayintheloop.dev" },
 ]
 keywords = ["json", "csv", "flatten", "cli", "data"]
 classifiers = [

@@ -25,14 +25,14 @@ json-flatten data.json
 # Output to file
 json-flatten data.json -o output.csv
 
-# Custom separator for nested keys
-json-flatten data.json --sep "_"
+# Custom separator for nested keys (default is "_")
+json-flatten data.json --sep "."
 ```
 
 ### As a library
 
 ```python
-from json_flatten import flatten_json
+from json_flatten import flatten_and_explode
 
 data = {
     "user": "alice",
@@ -42,22 +42,27 @@ data = {
     ]
 }
 
-rows = flatten_json(data)
+rows = flatten_and_explode(data)
 # [
-#     {"user": "alice", "orders.id": 1, "orders.items": "a"},
-#     {"user": "alice", "orders.id": 1, "orders.items": "b"},
-#     {"user": "alice", "orders.id": 2, "orders.items": "c"},
+#     {"user": "alice", "orders_id": 1, "orders_items": "a"},
+#     {"user": "alice", "orders_id": 1, "orders_items": "b"},
+#     {"user": "alice", "orders_id": 2, "orders_items": "c"},
 # ]
 ```
 
 ## How it works
 
 The flattening is recursive:
-- **Dicts** are flattened with dot-separated keys
-- **Arrays** are exploded — each item generates its own row(s)
+- **Dicts** are flattened with separated keys (default: underscore)
+- **Lists and tuples** are exploded — each item generates its own row(s)
 - **Scalars** become leaf values
 
 The number of output rows equals the product of all array lengths in the nested structure.
+
+Edge cases:
+- Empty dict → `[{}]` (one empty row)
+- Empty list/tuple → `[]` (no rows)
+- Root-level scalar → `[{"value": data}]`
 
 ## License
 

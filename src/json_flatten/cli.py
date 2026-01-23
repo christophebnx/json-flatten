@@ -8,7 +8,7 @@ from typing import Optional
 
 import typer
 
-from json_flatten.flatten import flatten_json
+from json_flatten.flatten import flatten_and_explode
 
 app = typer.Typer(
     name="json-flatten",
@@ -31,7 +31,7 @@ def main(
         help="Output CSV file. Defaults to stdout.",
     ),
     separator: str = typer.Option(
-        ".",
+        "_",
         "--sep", "-s",
         help="Separator for nested keys.",
     ),
@@ -45,7 +45,7 @@ def main(
         raise typer.Exit(1)
 
     # Flatten
-    rows = flatten_json(data, sep=separator)
+    rows = flatten_and_explode(data, sep=separator)
 
     if not rows:
         typer.echo("Warning: No data to output.", err=True)
